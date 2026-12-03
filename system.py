@@ -71,11 +71,11 @@ for i in range(5):
         xnm1 = x
         sleep(0.005)
 
-        print(f"=== Ramp function (with smoothing) ===")
-        # Store previous value of output y[n-1]
-        xnm1 = 0.0
-        ynm1 = 0.0
-        alpha = 0.95
+print(f"=== Ramp function (with smoothing) ===")
+# Store previous value of output y[n-1]
+xnm1 = 0.0
+ynm1 = 0.0
+alpha = 0.95
 
 for i in range(5):
     """Ramp up (DAC_1), read with ADC_0, and output on DAC_2
