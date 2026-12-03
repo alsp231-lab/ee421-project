@@ -7,6 +7,7 @@ dac1_pins = [Pin(i, Pin.OUT) for i in range(8)]
 # Initialize DAC_2 pins 8-15
 dac2_pins = [Pin(i, Pin.OUT) for i in range(8, 16)]
 
+
 def set_dac1_bit(bit_position, state):
     if bit_position < 0 or bit_position > 7:
         return
@@ -19,6 +20,7 @@ def set_dac2_bit(bit_position, state):
     pin_index = 7 - bit_position
     dac2_pins[pin_index].value(state)
 
+
 def test_bits(set_dac_bit):
     """Test DAC bits individually for 10 seconds each."""
     print("Testing DAC bits individually...")
@@ -28,11 +30,10 @@ def test_bits(set_dac_bit):
         set_dac_bit(pin, 0)
 
     for bit in range(8):
-
         # Set the target bit high
         set_dac_bit(bit, 1)
 
-        expected_voltage = 3.3/256*(2**bit)
+        expected_voltage = 3.3 / 256 * (2**bit)
         print(f"Bit {bit}: HIGH (expected ~{expected_voltage:.3f}V)")
 
         sleep(10)
@@ -41,6 +42,8 @@ def test_bits(set_dac_bit):
         set_dac_bit(bit, 0)
 
         sleep(0.5)
+
+
 def test_bits_with_msb(set_dac_bit):
 
     print("Testing bits with MSB held HIGH...")
@@ -56,7 +59,7 @@ def test_bits_with_msb(set_dac_bit):
     for bit in range(7):
         set_dac_bit(bit, 1)
 
-        expected_voltage = 3.3/256*(128 + 2**bit)
+        expected_voltage = 3.3 / 256 * (128 + 2**bit)
         print(f"Bit {bit} + MSB: HIGH (expected ~{expected_voltage:.3f}V)")
 
         sleep(10)
@@ -66,6 +69,8 @@ def test_bits_with_msb(set_dac_bit):
 
     # Turn MSB off after testing
     set_dac_bit(7, 0)
+
+
 if __name__ == "__main__":
     print("=== DAC_1 Test ===")
     test_bits(set_dac1_bit)

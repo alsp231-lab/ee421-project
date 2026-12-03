@@ -1,0 +1,24 @@
+[project]
+name = "ee421-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Neal Patel", email = "146895084+nealpro@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+ee421-project = "ee421_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "esptool>=5.7.0",
+    "micropython-esp32-stubs>=1.29.0.post1",
+    "mpremote>=1.29.0",
+]

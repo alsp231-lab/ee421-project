@@ -6,6 +6,8 @@ dac1_pins = [Pin(i, Pin.OUT) for i in range(8)]
 
 # Initialize Secondary DAC pins
 dac2_pins = [Pin(i, Pin.OUT) for i in range(8, 16)]
+
+
 def dac1_set_all(value):
     """Set all primary DAC pins to the same value (0 or 1)."""
     for pin in dac1_pins:
@@ -16,6 +18,8 @@ def dac2_set_all(value):
     """Set all secondary DAC pins to the same value (0 or 1)."""
     for pin in dac2_pins:
         pin.value(value)
+
+
 def while_loop_test():
     print("Starting while loop signal generation...")
 
@@ -54,6 +58,7 @@ def while_loop_test():
             break
 
     print("\nTest completed")
+
 
 if __name__ == "__main__":
     while_loop_test()
